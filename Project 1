@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quantum Forex</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:linear-gradient(45deg,#00f5ff,#8a2eff);
+    border-radius:50%;
+    filter:blur(180px);
+    top:-200px;
+    left:-150px;
+    opacity:.35;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:linear-gradient(45deg,#ff006a,#ffb700);
+    border-radius:50%;
+    filter:blur(180px);
+    bottom:-200px;
+    right:-150px;
+    opacity:.25;
+}
+
+/* Navbar */
+
+.navbar{
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.04);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    background:linear-gradient(90deg,#00f5ff,#8a2eff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links button{
+    background:none;
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-links button:hover{
+    color:#00f5ff;
+}
+
+/* Hero */
+
+.hero{
+    text-align:center;
+    padding:100px 20px 50px;
+}
+
+.hero h1{
+    font-size:70px;
+    font-weight:700;
+    line-height:1.1;
+}
+
+.hero span{
+    background:linear-gradient(90deg,#00f5ff,#8a2eff,#ff006a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    margin:20px auto;
+    opacity:.7;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* Cards */
+
+.container{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+    padding:50px 0;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:30px;
+    backdrop-filter:blur(20px);
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:linear-gradient(45deg,#00f5ff,#8a2eff);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+    opacity:.2;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(0,245,255,.2);
+}
+
+.card h2{
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.price{
+    font-size:40px;
+    margin:15px 0;
+    font-weight:700;
+}
+
+.green{
+    color:#00ff99;
+}
+
+.red{
+    color:#ff4d6d;
+}
+
+/* Buttons */
+
+.btn-group{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.buy-btn,
+.sell-btn{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:600;
+}
+
+.buy-btn{
+    background:linear-gradient(90deg,#00ff99,#00c6ff);
+    color:black;
+}
+
+.sell-btn{
+    background:linear-gradient(90deg,#ff006a,#ff7b00);
+    color:white;
+}
+
+.buy-btn:hover,
+.sell-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Settings */
+
+.settings{
+    width:90%;
+    margin:50px auto;
+    background:rgba(255,255,255,0.05);
+    padding:35px;
+    border-radius:25px;
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.settings h2{
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.setting-item{
+    margin-bottom:25px;
+}
+
+.setting-item label{
+    display:block;
+    margin-bottom:10px;
+    opacity:.8;
+}
+
+.setting-item input,
+.setting-item select{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    outline:none;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    padding:30px;
+    opacity:.5;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:45px;
+}
+
+.navbar{
+    padding:20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+    <div class="logo">QuantumFX</div>
+
+    <div class="nav-links">
+        <button>Home</button>
+        <button>Trade</button>
+        <button>Market</button>
+        <button>Settings</button>
+    </div>
+</div>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <h1>
+        The Future Of <span>Forex Trading</span>
+    </h1>
+
+    <p>
+        Smart • Fast • Powerful Trading Platform  
+        Buy and Sell currencies with futuristic design and smooth experience.
+    </p>
+
+</section>
+
+<!-- Trading Cards -->
+
+<div class="container">
+
+    <div class="card">
+        <h2>EUR / USD</h2>
+
+        <div class="price green">
+            1.2456 ↑
+        </div>
+
+        <p>
+            Live market trading with instant execution.
+        </p>
+
+        <div class="btn-group">
+            <button class="buy-btn">BUY</button>
+            <button class="sell-btn">SELL</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>GBP / USD</h2>
+
+        <div class="price red">
+            1.1182 ↓
+        </div>
+
+        <p>
+            Real-time chart movement and advanced analysis.
+        </p>
+
+        <div class="btn-group">
+            <button class="buy-btn">BUY</button>
+            <button class="sell-btn">SELL</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>BTC / USD</h2>
+
+        <div class="price green">
+            64,850 ↑
+        </div>
+
+        <p>
+            Crypto trading with futuristic secure experience.
+        </p>
+
+        <div class="btn-group">
+            <button class="buy-btn">BUY</button>
+            <button class="sell-btn">SELL</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Settings -->
+
+<div class="settings">
+
+    <h2>Settings</h2>
+
+    <div class="setting-item">
+        <label>Username</label>
+        <input type="text" placeholder="Enter username">
+    </div>
+
+    <div class="setting-item">
+        <label>Email</label>
+        <input type="email" placeholder="Enter email">
+    </div>
+
+    <div class="setting-item">
+        <label>Theme Mode</label>
+        <select>
+            <option>Dark Neon</option>
+            <option>Cyber Purple</option>
+            <option>Ocean Blue</option>
+        </select>
+    </div>
+
+    <div class="setting-item">
+        <label>Notification</label>
+        <select>
+            <option>Enabled</option>
+            <option>Disabled</option>
+        </select>
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<div class="footer">
+    © 2026 QuantumFX — Next Generation Trading App
+</div>
+
+<script>
+
+const buyButtons = document.querySelectorAll(".buy-btn");
+const sellButtons = document.querySelectorAll(".sell-btn");
+
+buyButtons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        alert("Buy Order Successfully Executed 🚀");
+    });
+});
+
+sellButtons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        alert("Sell Order Successfully Executed 🔥");
+    });
+});
+
+</script>
+
+</body>
+</html>
